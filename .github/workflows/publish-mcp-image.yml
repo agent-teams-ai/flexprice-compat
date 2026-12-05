@@ -31,6 +31,7 @@ env:
 
 jobs:
   build-and-publish:
+    if: github.repository == 'flexprice/flexprice'
     name: Build, test, scan, publish multi-arch MCP image
     runs-on: ubuntu-latest
     concurrency:

@@ -1,0 +1,24 @@
+name: Compatibility source
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  source:
+    name: compat-source
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Check pinned source and bounded fork delta
+        run: python3 compat/check_source.py
+      - name: Exercise source checker refusal cases
+        run: python3 -m unittest discover -s compat -p 'test_*.py' -v

@@ -5,6 +5,24 @@ synced_sha: 8a1b776e6230d469e02f453f16cc54b5d7596a1a
 synced_at: 2026-06-09T00:00:00Z
 ---
 
+## Agent Teams compatibility scope
+
+This fork is owned by `agent-teams-ai` for the GetTok Commerce provider
+compatibility work. Before planning, implementing or reviewing fork-owned
+changes, read the [organization Engineering Quality Standard](https://github.com/agent-teams-ai/.github/blob/main/docs/engineering-quality-standard.md),
+the [compatibility scope and admission record](compat/README.md), and the
+[phased implementation plan](compat/plan.md). Apply the upstream invariants
+below to the affected layers.
+
+The source lock and `compat-source` check currently admit bootstrap controls
+only. Record and review the first bounded provider patch before extending that
+scope. The consumer classification does not establish Docs admission, a native
+Go quality coverage, provider correctness or deployment qualification. The
+[admission policy](https://github.com/agent-teams-ai/.github/blob/main/docs/repository-admission.md#supported-configuration-contract)
+excludes external forks from the new-repository bootstrap route while retaining
+their classification obligations. Preserve that actual applicability and the
+upstream provenance; qualify native behavior and artifacts through their own gates.
+
 # Flexprice Backend — Constitution
 
 > Invariants that MUST hold in every PR. Violation = block merge.

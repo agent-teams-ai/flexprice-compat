@@ -27,6 +27,7 @@ jobs:
   matrix-setup:
     runs-on: ubuntu-latest
     if: |
+      github.repository == 'flexprice/flexprice' &&
       !github.event.release.prerelease &&
       !github.event.release.draft
     permissions:
@@ -85,7 +86,7 @@ jobs:
   # ---------------------------------------------------------------------------
   generate-wl:
     needs: matrix-setup
-    if: needs.matrix-setup.outputs.should_run == 'true'
+    if: github.repository == 'flexprice/flexprice' && needs.matrix-setup.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -350,7 +351,7 @@ jobs:
   # ---------------------------------------------------------------------------
   wl-summary:
     needs: [matrix-setup, generate-wl]
-    if: always() && needs.matrix-setup.outputs.should_run == 'true'
+    if: github.repository == 'flexprice/flexprice' && always() && needs.matrix-setup.outputs.should_run == 'true'
     runs-on: ubuntu-latest
     permissions:
       contents: read

@@ -23,6 +23,7 @@ env:
 
 jobs:
   build-and-publish:
+    if: github.repository == 'flexprice/flexprice'
     name: Build, scan, publish multi-arch image
     runs-on: ubuntu-latest
     steps:

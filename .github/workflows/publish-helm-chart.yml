@@ -32,6 +32,7 @@ env:
 
 jobs:
   publish-chart:
+    if: github.repository == 'flexprice/flexprice'
     name: Publish Helm Chart
     runs-on: ubuntu-latest
     

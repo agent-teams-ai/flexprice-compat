@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "repository": "agent-teams-ai/flexprice-compat",
+  "repository_id": 1484873955,
+  "source_provenance": {
+    "kind": "fork",
+    "repository": "flexprice/flexprice",
+    "revision": "409ade1266dffecf172dcf47654554fb3b8dadad",
+    "tree": "2e81f5a4192c334b7fd43d3bee6c8257cbf1ac8c"
+  },
+  "scope": "provider_compatibility_bootstrap",
+  "docs_classification": "consumer",
+  "admission_status": "pending_admission",
+  "bootstrap_status": "not_applicable_external_fork",
+  "toolchain_observations": {
+    "go_module_minimum": "1.27.2",
+    "qualification_go": "1.27.4",
+    "upstream_docker_go": "1.27.3",
+    "paddle_sdk": "v4.2.0"
+  },
+  "upstream_files": [
+    {
+      "path": "go.mod",
+      "git_blob_sha": "8724b0e1c9cfe0c20de87e7d08f04bf6847b39de"
+    },
+    {
+      "path": "go.sum",
+      "git_blob_sha": "e9d226e4e7881cbf1a8e3f6c59aedd9143690149"
+    },
+    {
+      "path": "Dockerfile",
+      "git_blob_sha": "ae4e2d3bf12cac98495b12ea2df9a03af31b9102"
+    },
+    {
+      "path": "internal/integration/paddle/client.go",
+      "git_blob_sha": "49de6640a31cb9426446aa02d9bf3bb560ec2375"
+    },
+    {
+      "path": "internal/integration/paddle/sync_service.go",
+      "git_blob_sha": "87a708f452f97a1b34407b74980ee013445bd191"
+    },
+    {
+      "path": "internal/integration/paddle/payment.go",
+      "git_blob_sha": "58f5b6e1a89ace752462f570153fef5d087700a4"
+    },
+    {
+      "path": "internal/integration/paddle/webhook/handler.go",
+      "git_blob_sha": "322f519ef486fd34679a0155abc7e6e3e3f8a825"
+    },
+    {
+      "path": "internal/api/v1/paddle.go",
+      "git_blob_sha": "95b30833a5136315bc0fc3b9d69341b3cf97f682"
+    },
+    {
+      "path": "internal/api/v1/webhook.go",
+      "git_blob_sha": "1459ffbc8115d3e1834877c1f4469f7c2dac28bf"
+    },
+    {
+      "path": "ent/schema/payment.go",
+      "git_blob_sha": "faf28689b76c9a57e78ea41bcbb2b2d812b01a1a"
+    },
+    {
+      "path": "internal/ee/service/payment.go",
+      "git_blob_sha": "2b7cea64793d6e79e68d803c9a9ccf191dc82680"
+    },
+    {
+      "path": "internal/repository/ent/payment.go",
+      "git_blob_sha": "7d269201a9480f75da797fa10d19056f7ce72b35"
+    },
+    {
+      "path": "internal/ee/service/payment_provider_resolver.go",
+      "git_blob_sha": "ccd45813046f8f58caf85a0142f35ad8ebfbbe78"
+    },
+    {
+      "path": "internal/ee/service/wallet_payment.go",
+      "git_blob_sha": "11318e8b27dd8245bedf810739f4f2c008ba0908"
+    },
+    {
+      "path": "internal/ee/service/meter_usage_tracking.go",
+      "git_blob_sha": "26a35e605caa68fadcdf69e3506fd0fbea12fae1"
+    },
+    {
+      "path": "internal/config/config.yaml",
+      "git_blob_sha": "a3e09eda4682e05b7e815a71a3c82b8fa406002a"
+    },
+    {
+      "path": "internal/temporal/workflows/paddle_invoice_sync_workflow.go",
+      "git_blob_sha": "6d00caea21b3da5f028d16822d83e5b04c384431"
+    }
+  ],
+  "patches": [],
+  "allowed_control_paths": [
+    "AGENTS.md",
+    "README.md",
+    ".github/workflows/compat-source.yml",
+    ".github/workflows/close-stale-prs.yml",
+    ".github/workflows/delete-stale-branches.yml",
+    ".github/workflows/deploy.yml",
+    ".github/workflows/generate-dev-sdk.yml",
+    ".github/workflows/generate-sdks.yml",
+    ".github/workflows/generate-wl-sdks.yml",
+    ".github/workflows/publish-app-image.yml",
+    ".github/workflows/publish-e2eprobe-image.yml",
+    ".github/workflows/publish-helm-chart.yml",
+    ".github/workflows/publish-mcp-image.yml",
+    ".github/workflows/revert-ecs.yml",
+    ".github/workflows/skip-coderabbit.yml",
+    "compat/.gitignore",
+    "compat/README.md",
+    "compat/plan.md",
+    "compat/source-lock.json",
+    "compat/check_source.py",
+    "compat/test_check_source.py"
+  ],
+  "qualification": {
+    "source_scope": "configured_not_qualified",
+    "provider_behavior": "not_qualified",
+    "deployment": "not_qualified",
+    "image_digest": null
+  }
+}

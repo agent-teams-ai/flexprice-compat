@@ -46,7 +46,7 @@ jobs:
   build:
     name: Build & Push Docker Image
     runs-on: self-hosted
-    if: ${{ github.event.inputs.dry_run != 'true' }}
+    if: ${{ github.repository == 'flexprice/flexprice' && github.event.inputs.dry_run != 'true' }}
     permissions:
       contents: read
       id-token: write # keyless cosign
@@ -195,7 +195,7 @@ jobs:
     name: Resolve deployment targets
     # develop only builds/publishes the GHCR image (staging ECS deprovisioned).
     # Skipping here cascades: every deploy job needs this one, so none run.
-    if: ${{ github.ref_name != 'develop' }}
+    if: ${{ github.repository == 'flexprice/flexprice' && github.ref_name != 'develop' }}
     runs-on: self-hosted
     outputs:
       targets: ${{ steps.config.outputs.targets }}
@@ -318,7 +318,7 @@ jobs:
     #
     # `vars` and not `env`: the env context is not available in a job-level `if`.
     if: >-
-      ${{ always() &&
+      ${{ github.repository == 'flexprice/flexprice' && always() &&
           (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/v')) &&
           vars.DB_MIGRATIONS_ENABLED == 'true' &&
           github.event.inputs.skip_migrations != 'true' &&
@@ -379,7 +379,7 @@ jobs:
     # one that matters: without it a failed image build still reaches the deploy step,
     # which registers a task definition referencing an image that was never pushed.
     if: >-
-      ${{ always() &&
+      ${{ github.repository == 'flexprice/flexprice' && always() &&
           (github.ref == 'refs/heads/main' || github.ref == 'refs/heads/develop' || startsWith(github.ref, 'refs/tags/v')) &&
           needs.build.result == 'success' &&
           needs.resolve-config.result == 'success' &&
@@ -413,7 +413,7 @@ jobs:
     name: Retag image for Kubernetes preprod
     needs: [build, resolve-config, migrate]
     if: >-
-      ${{ always() &&
+      ${{ github.repository == 'flexprice/flexprice' && always() &&
           (github.ref == 'refs/heads/main' || startsWith(github.ref, 'refs/tags/v')) &&
           vars.K8S_PREPROD_TAG != '' &&
           needs.build.result == 'success' &&
@@ -467,7 +467,7 @@ jobs:
     name: Wait for Kubernetes preprod rollout
     needs: [build, retag-k8s-preprod]
     if: >-
-      ${{ always() &&
+      ${{ github.repository == 'flexprice/flexprice' && always() &&
           needs.retag-k8s-preprod.result == 'success' &&
           vars.K8S_PREPROD_CHECK != '' }}
     runs-on: self-hosted
@@ -565,7 +565,7 @@ jobs:
     name: Approve & promote :main (production)
     needs: [build, resolve-config, deploy-preprod, retag-k8s-preprod, wait-k8s-preprod]
     if: >-
-      ${{ always() &&
+      ${{ github.repository == 'flexprice/flexprice' && always() &&
           needs.build.result == 'success' &&
           needs.resolve-config.result == 'success' &&
           needs.resolve-config.outputs.environment == 'production' &&
@@ -615,7 +615,7 @@ jobs:
     name: Deploy API, Consumer, Worker (CodePipeline)
     needs: [build, resolve-config, migrate, promote-main-ghcr]
     if: >-
-      ${{ always() &&
+      ${{ github.repository == 'flexprice/flexprice' && always() &&
           needs.build.result == 'success' &&
           needs.resolve-config.result == 'success' &&
           needs.resolve-config.outputs.targets != '[]' &&
