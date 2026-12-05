@@ -15,6 +15,7 @@ permissions:
 
 jobs:
   generate:
+    if: github.repository == 'flexprice/flexprice'
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -106,6 +107,7 @@ jobs:
           path: api/typescript/
 
   publish:
+    if: github.repository == 'flexprice/flexprice'
     needs: generate
     runs-on: ubuntu-latest
     permissions:

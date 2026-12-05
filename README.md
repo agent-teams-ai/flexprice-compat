@@ -1,3 +1,15 @@
+# Agent Teams Flexprice compatibility fork
+
+This public fork holds the controlled Flexprice source and qualification work
+for GetTok Commerce. Start with the [compatibility scope](compat/README.md) and
+the [phased delivery plan](compat/plan.md). The initial upstream revision is
+`409ade1266dffecf172dcf47654554fb3b8dadad`; the bootstrap adds source checks and
+planning, with no provider behavior change or production qualification.
+
+GetTok Commerce remains the canonical commercial authority. The upstream
+product documentation below describes Flexprice's general capabilities; the
+compatibility plan defines which capabilities this integration may delegate.
+
 <p align="center">
 <picture>
   <source media="(prefers-color-scheme: dark)" srcset="./assets/FlexpriceWordMarkLight.png">

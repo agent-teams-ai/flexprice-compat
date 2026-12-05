@@ -17,6 +17,7 @@ permissions:
 
 jobs:
   close:
+    if: github.repository == 'flexprice/flexprice'
     name: Close inactive PRs
     runs-on: ubuntu-latest
     steps:
