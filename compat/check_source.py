@@ -2,7 +2,6 @@
 """Check the bootstrap's upstream identity and bounded local source delta."""
 
 import argparse
-import hashlib
 import json
 from pathlib import Path, PurePosixPath
 import re
@@ -49,11 +48,6 @@ def regular_bytes(root, relative):
     return path.read_bytes()
 
 
-def git_blob(data):
-    header = ("blob " + str(len(data)) + "\0").encode("ascii")
-    return hashlib.sha1(header + data).hexdigest()
-
-
 def checked_sha(value):
     if not isinstance(value, str) or not re.fullmatch(r"[0-9a-f]{40}", value) or value == "0" * 40:
         raise SourceMismatch("source identity must be a nonzero lowercase Git SHA")
@@ -95,7 +89,8 @@ def check_repository(root, manifest):
             raise SourceMismatch("upstream source overlaps another declared path: " + path)
         seen.add(path)
         baseline = git(root, "rev-parse", revision + ":" + path).decode().strip()
-        if baseline != expected or git_blob(regular_bytes(root, path)) != expected:
+        baseline_bytes = git(root, "cat-file", "blob", revision + ":" + path)
+        if baseline != expected or regular_bytes(root, path) != baseline_bytes:
             raise SourceMismatch("upstream file differs from its pinned bytes: " + path)
 
     tracked = git(root, "diff", "--name-only", "-z", revision, "--")
